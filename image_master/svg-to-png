@@ -13,24 +13,24 @@ if [ ! -f "$input" ]; then
     exit
 fi
 
-input1=${input##*/}
+input1="${input##*/}"
 output="${input%.svg}-1200.png"
 
 $inkscape \
-    --export-filename=$output \
+    --export-filename="$output" \
     --export-type=png \
     --export-area-page \
     --export-width 1200 \
-    $input
+    "$input"
 
 pngoutput="${output%/*}/${input1%.svg}-1200-border.png"
-magick $output -bordercolor none -border 30x30 $pngoutput
+magick "$output" -bordercolor none -border 30x30 "$pngoutput"
 
 output="${input%.svg}-300.png"
 
 $inkscape \
-    --export-filename=$output \
+    --export-filename="$output" \
     --export-type=png \
     --export-area-page \
     --export-width 300 \
-    $input
+    "$input"
