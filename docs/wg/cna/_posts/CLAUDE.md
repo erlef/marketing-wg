@@ -11,6 +11,26 @@ from memory.
 One bullet per CVE: `- [CVE-ID](link) - <title>`, where the title is the CVE
 page's `<h1>` verbatim (strip `<wbr>`).
 
+GitHub security advisories (GHSA) are listed too, linked as
+`https://github.com/erlang/otp/security/advisories/GHSA-...`:
+
+- A GHSA that corresponds to a CVE goes on the CVE's bullet:
+  `- [CVE-ID](link) / [GHSA-ID](link) - <title>`, and the same
+  `[CVE-ID](link) / [GHSA-ID](link)` line goes under the subsection heading.
+- A GHSA with no CVE gets its own bullet and subsection, titled with the
+  advisory's title.
+- Find the mapping on the erlang.org patch page
+  (`https://www.erlang.org/patches/OTP-<version>`): each fix lists
+  "Related Id(s): GH-SA-..., PR-..., CVE-...". The patch page writes `GH-SA-`;
+  the advisory ID is `GHSA-`.
+
+Sources: the GitHub release (`gh api repos/erlang/otp/releases`) and the
+patch page list the CVEs in a release. A release can be tagged before its
+erlang.org patch page exists (it 404s); link the GitHub tag
+(`https://github.com/erlang/otp/releases/tag/OTP-<version>`) instead. If a CVE
+page or advisory isn't published yet, write from the patch page's release note
+and tell the user.
+
 ## `# Description` section
 
 Starts with:
@@ -41,7 +61,9 @@ what do I do", not people who want to know how the bug works.
   to check (e.g. `erlang:system_info(emu_flavor)`). Say who is *not* affected
   when the page says so (platforms, flavors, options). Express versions as
   "OTP 27/28/29 prior to this release" rather than listing exact ranges; only
-  mention older ranges (e.g. "back to OTP 17") if it matters. Don't add facts
+  mention older ranges (e.g. "back to OTP 17") if it matters. When the bug
+  was introduced in a patch release (e.g. 27.3.4.15), name those starting
+  versions, since earlier patches are not affected. Don't add facts
   the CVE page doesn't contain (e.g. no lists of example hardware).
 - **Impact:** what an attacker needs (what input, reachable how) and what
   happens to the user: whole-VM crash vs. one process, hang, memory/CPU
